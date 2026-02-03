@@ -21,6 +21,7 @@ The `ask` tool simplifies SSH key management by automatically fetching and addin
 
 - 🔍 **User Search**: Search GitHub users with `ask search <query>` to find the right person
 - 🔑 **SSH Key Management**: Fetches and validates SSH keys from GitHub profiles
+- 🚫 **Disable Password Auth**: One-command password authentication disable with automatic SSH config management
 - 🛡️ **Security**: Prevents duplicate keys, validates SSH key formats, and requires user confirmation
 - 📁 **Auto-setup**: Creates `.ssh` directory and `authorized_keys` file with correct permissions (0700/0600)
 - 🖥️ **Cross-platform**: Supports Linux, macOS, Windows, and FreeBSD
@@ -67,6 +68,7 @@ go build -ldflags="-s -w" -o ask .
 ```bash
 ask <github-username>          # Add SSH keys from a GitHub user
 ask search <query>             # Search for GitHub users
+ask disable-password           # Disable password authentication (requires sudo)
 ask --version                  # Show version information
 ```
 
@@ -84,7 +86,30 @@ ask octocat
 
 # Check version
 ask --version
+
+# Disable password authentication (requires root privileges)
+sudo ask disable-password
 ```
+
+### Disable Password Authentication
+
+The `disable-password` command allows you to disable password-based SSH authentication and enforce key-only authentication:
+
+```bash
+# Run with sudo or as root
+sudo ask disable-password
+```
+
+**What it does:**
+1. Creates a backup of `/etc/ssh/sshd_config`
+2. Sets `PasswordAuthentication no` in the config
+3. Tests the configuration validity with `sshd -t`
+4. Restarts the SSH service
+
+**⚠️ Important Warning:**
+- Ensure you have SSH keys configured and working before running this command
+- If you lose your SSH keys, you may be locked out of the server
+- The original config is backed up with timestamp suffix
 
 ### Sample Output
 
