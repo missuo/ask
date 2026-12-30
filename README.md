@@ -35,7 +35,7 @@ The `ask` tool simplifies SSH key management by automatically fetching and addin
 
 ```bash
 # Install
-bash <(curl -Ls https://ssa.sx/ask)
+bash <(curl -Ls https://url.sb/ask)
 # or
 bash <(curl -Ls https://raw.githubusercontent.com/missuo/ask/main/install.sh)
 
